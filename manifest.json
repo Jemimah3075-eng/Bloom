@@ -1,0 +1,17 @@
+{
+  "name": "Bloom \u2014 your little life garden",
+  "short_name": "Bloom",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f5eb",
+  "theme_color": "#f4f5eb",
+  "description": "A gentle home for your thoughts, plans and growing garden.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
