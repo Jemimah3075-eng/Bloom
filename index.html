@@ -255,14 +255,14 @@ function treeArt(kind='oak',cls='art-icon'){
  return `<svg class="${cls}" viewBox="0 0 64 64" aria-hidden="true"><path d="M31 60Q34 46 32 30" stroke="${trunk}" stroke-width="${kind==='birch'?6:5}" stroke-linecap="round" fill="none"/><path d="M32 46L21 35M33 42L44 31" stroke="${trunk}" stroke-width="2.5" stroke-linecap="round" fill="none"/><g class="tree-crown">${crown}</g></svg>`;
 }
 const botanicalCollections={
- 'Personal':{type:'flower',species:['tulip','daisy','peony','sweetpea','camellia','anemone','magnolia','iris','marigold','daffodil']},
- 'To-do List':{type:'flower',species:['daisy','tulip','cosmos','poppy','rose','foxglove','marigold','bluebell','sunflower']},
- 'Sport':{type:'tree',species:['oak','blossom','pine','golden','cherry','willow','maple','birch']},
+ 'Personal':{type:'flower',species:['tulip','peony','dahlia','iris','magnolia']},
+ 'To-do List':{type:'flower',species:['daisy','cosmos','poppy','bluebell','foxglove']},
+ 'Sport':{type:'tree',species:['oak','cherry','pine','willow','maple']},
  'Work':{type:'vine',species:['ivy','jasmine','clematis','wisteria','honeysuckle']},
- 'Wellbeing':{type:'herb',species:['lavender','rosemary','sage','chamomile','mint','thyme']},
- 'Home':{type:'shrub',species:['hydrangea','lilac','azalea','camellia','rhododendron','gardenia']},
- 'Learning':{type:'fern',species:['maidenhair','wood fern','bracken','hosta','ginkgo']},
- 'Errands':{type:'fruit',species:['strawberry','blueberry','raspberry','currant','wild rose']}
+ 'Wellbeing':{type:'herb',species:['lavender','rosemary','sage','chamomile','mint']},
+ 'Home':{type:'shrub',species:['hydrangea','lilac','azalea','camellia','gardenia']},
+ 'Learning':{type:'fern',species:['maidenhair','bracken','hosta','ginkgo','tree fern']},
+ 'Errands':{type:'fruit',species:['strawberry','blueberry','raspberry','currant','blackberry']}
 };
 function botanicalArt(entry,cls='art-icon'){
  if(!entry)return flowerArt('tulip',cls);
@@ -292,13 +292,49 @@ function botanicalArt(entry,cls='art-icon'){
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(err){console.warn('Bloom could not save locally',err)}}
 function completed(){return s.tasks.filter(t=>t.done).length}
 function flowers(){return s.flowers.length}
-const flowerLevels=[{name:'Meadow',unlock:1,flowers:['tulip','daisy'],description:'Your first little wildflowers'},{name:'Cottage',unlock:5,flowers:['peony','sunflower','lavender','sweetpea'],description:'A garden beginning to flourish'},{name:'Enchanted',unlock:12,flowers:['poppy','rose','iris','marigold'],description:'Romantic blooms and richer colour'},{name:'Rare',unlock:25,flowers:['hydrangea','cosmos','bluebell','camellia','anemone'],description:'Unusual varieties for your collection'},{name:'Grand Botanical',unlock:40,flowers:['foxglove','magnolia','daffodil'],description:'A very special final discovery'}];
-const flowerKinds=flowerLevels.flatMap(level=>level.flowers);
-function flowerLevelForCount(count){return flowerLevels.reduce((current,level)=>count>=level.unlock?level:current,flowerLevels[0]);}
-function unlockedFlowerKinds(count=s.flowers.length){return flowerLevels.filter(level=>count>=level.unlock).flatMap(level=>level.flowers);}
-function plantFlower(t){const nextCount=s.flowers.length+1,category=t.category||'Personal',collection=botanicalCollections[category]||botanicalCollections.Personal,already=s.flowers.filter(x=>x.category===category).length,unlocked=Math.min(collection.species.length,Math.max(2,1+Math.floor(nextCount/4))),species=collection.species.slice(0,unlocked),kind=species[already%species.length];const entry={id:'flower-'+Date.now()+'-'+Math.random().toString(16).slice(2),text:t.title,category,date:Date.now(),kind,type:collection.type,level:flowerLevelForCount(nextCount).name};s.flowers.unshift(entry);return entry;}
-function botanicalCollectionArchive(count){return Object.entries(botanicalCollections).map(([category,collection])=>{const unlocked=Math.min(collection.species.length,Math.max(2,1+Math.floor(count/4)));return `<div class="archive-level"><div class="archive-level-head"><b>${esc(category)}</b><small>${unlocked}/${collection.species.length} DISCOVERED</small></div><div class="archive-species">${collection.species.map((kind,i)=>{const open=i<unlocked;return `<div class="archive-species-item ${open?'':'locked'}">${botanicalArt({category,kind,type:collection.type})}<small>${open?esc(kind.replace(/\b\w/g,c=>c.toUpperCase())):'???'}</small></div>`}).join('')}</div></div>`}).join('')}
-function flowerArchive(){const count=s.flowers.length,unlocked=unlockedFlowerKinds(count),next=flowerLevels.find(level=>count<level.unlock),remaining=next?next.unlock-count:0;return `<div class="head"><div><h2>Your botanical archive</h2><p>Every flower, tree and leafy discovery you have grown.</p></div><span class="pill">${unlocked.length}/${flowerKinds.length} varieties</span></div><div class="card archive-progress"><div class="archive-progress-top"><div><b style="font:600 17px Georgia,serif;color:#506651">${flowerLevelForCount(count).name} collection</b><div class="tiny">${count} tasks completed · ${count} plants grown</div></div><span class="pill">${next?`${remaining} to next level`:'All varieties unlocked'}</span></div><div class="archive-track"><span style="width:${next?Math.min(100,Math.max(0,((count-(flowerLevels[flowerLevels.indexOf(next)-1]?.unlock||0))/(next.unlock-(flowerLevels[flowerLevels.indexOf(next)-1]?.unlock||0)))*100)):100}%"></span></div><p class="archive-summary" style="margin-top:10px">${next?`${next.description}. Complete ${remaining} more ${remaining===1?'task':'tasks'} anywhere in Bloom to discover the next level of flowers.`:'You have cultivated the full collection. Keep growing your garden!'}</p></div><div class="archive-levels">${flowerLevels.map(level=>{const open=count>=level.unlock;return `<div class="archive-level ${open?'':'locked'}"><div class="archive-level-head"><b>${esc(level.name)}</b><small>${open?'UNLOCKED':`AT ${level.unlock} PLANTS`}</small></div><div class="archive-species">${level.flowers.map(kind=>`<div class="archive-species-item ${unlocked.includes(kind)?'':'locked'}">${flowerArt(kind)}<small>${unlocked.includes(kind)?kind[0].toUpperCase()+kind.slice(1):'???'}</small></div>`).join('')}</div></div>`}).join('')}</div><div class="head" style="margin-top:18px"><div><h2>Beyond the flowerbeds</h2><p>Different parts of life grow in different ways.</p></div></div><div class="archive-levels botanical-archive-grid">${botanicalCollectionArchive(count)}</div>`;}
+const flowerLevels=[
+ {name:'Meadow',description:'A gentle beginning'},
+ {name:'Cottage',description:'Your garden begins to flourish'},
+ {name:'Enchanted',description:'A richer, more varied landscape'},
+ {name:'Rare',description:'An abundant botanical collection'},
+ {name:'Grand Botanical',description:'A magnificent, fully cultivated garden'}
+];
+const PLANTS_PER_LEVEL=20;
+const flowerKinds=Object.values(botanicalCollections).flatMap(collection=>collection.species);
+function categoryPlantCount(category){return s.flowers.filter(x=>(x.category||'Personal')===category).length;}
+function categoryTier(category){return Math.min(flowerLevels.length-1,Math.floor(categoryPlantCount(category)/PLANTS_PER_LEVEL));}
+function flowerLevelForCount(count){return flowerLevels[Math.min(flowerLevels.length-1,Math.floor(count/PLANTS_PER_LEVEL))];}
+function unlockedFlowerKinds(count=s.flowers.length){return flowerKinds;}
+function balancedGardenProgress(){
+ const counts=LIFE_SPACES.map(categoryPlantCount);
+ const tierIndex=Math.min(flowerLevels.length-1,Math.min(...counts.map(n=>Math.floor(n/PLANTS_PER_LEVEL))));
+ const next=flowerLevels[tierIndex+1]||null;
+ const inTier=counts.reduce((sum,n)=>sum+Math.min(PLANTS_PER_LEVEL,Math.max(0,n-tierIndex*PLANTS_PER_LEVEL)),0);
+ const required=PLANTS_PER_LEVEL*LIFE_SPACES.length;
+ return {tierIndex,current:flowerLevels[tierIndex],next,progress:next?inTier/required*100:100,remaining:next?required-inTier:0,counts,total:s.flowers.length};
+}
+function plantFlower(t){
+ const category=LIFE_SPACES.includes(t.category)?t.category:'Personal';
+ const collection=botanicalCollections[category]||botanicalCollections.Personal;
+ const already=categoryPlantCount(category);
+ const tier=Math.min(collection.species.length-1,Math.floor(already/PLANTS_PER_LEVEL));
+ const kind=collection.species[tier];
+ const entry={id:'flower-'+Date.now()+'-'+Math.random().toString(16).slice(2),text:t.title,category,date:Date.now(),kind,type:collection.type,level:flowerLevels[tier].name,tier};
+ s.flowers.unshift(entry);return entry;
+}
+function botanicalCollectionArchive(){
+ return LIFE_SPACES.map(category=>{
+  const collection=botanicalCollections[category],count=categoryPlantCount(category),tier=categoryTier(category),within=count>=PLANTS_PER_LEVEL*flowerLevels.length?PLANTS_PER_LEVEL:count%PLANTS_PER_LEVEL;
+  const next=collection.species[tier+1];
+  return `<div class="archive-level"><div class="archive-level-head"><b>${esc(category)}</b><small>${count} PLANTS · ${tier+1}/5</small></div><div class="archive-summary">${count>=100?'Collection complete':`${PLANTS_PER_LEVEL-within} more ${PLANTS_PER_LEVEL-within===1?'task':'tasks'} to ${next?'unlock '+next:'complete this level'}`}</div><div class="archive-track"><span style="width:${within/PLANTS_PER_LEVEL*100}%"></span></div><div class="archive-species">${collection.species.map((kind,i)=>{const open=i<=tier,amount=Math.min(PLANTS_PER_LEVEL,Math.max(0,count-i*PLANTS_PER_LEVEL));return `<div class="archive-species-item ${open?'':'locked'}">${botanicalArt({category,kind,type:collection.type})}<small>${open?esc(kind.replace(/\b\w/g,c=>c.toUpperCase())):'???'}</small><small>${i<tier?'20/20':i===tier?`${amount}/20`:'LOCKED'}</small></div>`}).join('')}</div></div>`;
+ }).join('');
+}
+function flowerArchive(){
+ const balance=balancedGardenProgress();
+ const completedSpaces=balance.counts.filter(n=>n>=PLANTS_PER_LEVEL*(balance.tierIndex+1)).length;
+ const totalVarieties=LIFE_SPACES.length*flowerLevels.length;
+ return `<div class="head"><div><h2>Your botanical archive</h2><p>Each part of life has its own plant journey. Grow all eight areas to advance your shared garden.</p></div><span class="pill">${flowerKinds.length} varieties</span></div><div class="card archive-progress"><div class="archive-progress-top"><div><b style="font:600 17px Georgia,serif;color:#506651">${balance.current.name} · Level ${balance.tierIndex+1}</b><div class="tiny">${balance.total} plants grown across ${LIFE_SPACES.length} life spaces</div></div><span class="pill">${balance.next?`${balance.remaining} plants to next level`:'All levels complete'}</span></div><div class="archive-track"><span style="width:${balance.progress}%"></span></div><p class="archive-summary" style="margin-top:10px">${balance.next?`To unlock ${balance.next.name}, grow 20 plants in every life space. ${completedSpaces} of 8 spaces have reached this level's target.`:'You have reached the Grand Botanical level in every life space. Keep cultivating your collection!'}</p></div><div class="head" style="margin-top:16px"><div><h2>Eight paths, one garden</h2><p>Each area needs 20 plants at every level. Extra progress in one area cannot replace another.</p></div></div><div class="archive-levels botanical-archive-grid">${botanicalCollectionArchive()}</div>`;
+}
 function celebrateBloom(bloom){const old=document.querySelector('.bloom-moment');if(old)old.remove();const palettes={tulip:['#d99aa9','#bd7c8d'],daisy:['#fff0d4','#e5c98c'],peony:['#dba2b2','#c77f95'],sunflower:['#e9c66e','#cda74e'],lavender:['#b7a7ce','#9181ad'],poppy:['#df8f82','#bd6e64'],rose:['#d99aa6','#b97886'],hydrangea:['#9eb6cf','#7895b4'],cosmos:['#e5b5c3','#c98fa2'],bluebell:['#9db4d7','#788fb8']};const [petal,line]=palettes[bloom?.kind]||palettes.peony;const petals=Array.from({length:8},(_,i)=>`<ellipse class="bloom-petal" style="--i:${i}" cx="50" cy="28" rx="7.5" ry="17" transform="rotate(${i*45} 50 50)"/>`).join('');const layer=document.createElement('div');layer.className='bloom-moment';layer.style.setProperty('--petal',petal);layer.style.setProperty('--petal-line',line);layer.innerHTML=`<div class="bloom-moment-card" role="status" aria-live="polite">${bloom?.type==='tree'?`<svg class="bloom-flower tree-growth" viewBox="0 0 100 130" aria-hidden="true"><path class="bloom-stem" d="M50 125V48" fill="none"/><path class="bloom-leaf" d="M50 103Q22 91 26 77Q48 76 50 103Z"/><path class="bloom-leaf second" d="M50 87Q76 73 78 61Q56 61 50 87Z"/><g class="bloom-head" fill="#8eaa86"><circle cx="50" cy="40" r="23"/><circle cx="32" cy="51" r="17"/><circle cx="68" cy="51" r="17"/></g></svg>`:`<svg class="bloom-flower" viewBox="0 0 100 130" aria-hidden="true"><path class="bloom-stem" d="M50 125 C48 103 54 82 50 56" fill="none"/><path class="bloom-leaf" d="M49 99 C27 100 23 81 25 76 C42 74 51 85 49 99Z"/><path class="bloom-leaf second" d="M51 87 C70 87 78 70 76 65 C60 64 51 74 51 87Z"/><g class="bloom-head">${petals}<circle class="bloom-core" cx="50" cy="50" r="7.5"/></g></svg>`}<div class="bloom-copy">A little thing, beautifully done.</div><div class="bloom-sub">${bloom?.type==='tree'?'Your new tree has taken root':`Your ${esc(bloom?.kind||'new')} flower has blossomed`}</div></div>`;document.body.appendChild(layer);setTimeout(()=>layer.remove(),3300)}
 function season(){let m=new Date().getMonth();return m>=2&&m<=4?'spring':m>=5&&m<=7?'summer':m>=8&&m<=10?'autumn':'winter'}
 function seasonName(){return {spring:'Spring awakening',summer:'Summer bloom',autumn:'Autumn glow',winter:'Winter rest'}[season()]}
@@ -331,18 +367,18 @@ else if(s.active==='garden'){
  let c=LIFE_SPACES.includes(s.gardenCategory)?s.gardenCategory:'Personal';
  let blooms=s.flowers.filter(x=>(x.category||'Personal')===c);
  let totalPlants=s.flowers.length;
- let current=flowerLevelForCount(totalPlants);
- let currentIndex=flowerLevels.indexOf(current);
- let next=flowerLevels[currentIndex+1]||null;
- let previousThreshold=current.unlock;
- let progress=next?Math.max(0,Math.min(100,((totalPlants-previousThreshold)/(next.unlock-previousThreshold))*100)):100;
- let remaining=next?Math.max(0,next.unlock-totalPlants):0;
+ let balanceProgress=balancedGardenProgress();
+ let current=balanceProgress.current;
+ let currentIndex=balanceProgress.tierIndex;
+ let next=balanceProgress.next;
+ let progress=balanceProgress.progress;
+ let remaining=balanceProgress.remaining;
  let allPlants=s.flowers.slice().reverse();
  let displayPlants=allPlants.length?allPlants:[{category:'Personal',kind:'tulip',type:'flower'},{category:'Wellbeing',kind:'lavender',type:'flower'},{category:'Sport',kind:'oak',type:'tree'},{category:'Home',kind:'daisy',type:'flower'},{category:'Learning',kind:'bluebell',type:'flower'}];
  let open=s.tasks.filter(t=>t.category===c&&!t.done),done=s.tasks.filter(t=>t.category===c&&t.done);
  let sceneHeight=Math.min(720,390+Math.ceil(displayPlants.length/8)*42);
  h=`<div class="head"><div><h2>Your shared garden</h2><p>Every part of your life grows together here, creating one evolving botanical landscape.</p></div><span class="pill">${totalPlants} plants</span></div>
- <div class="garden-level-card"><div class="garden-level-top"><div><div class="garden-level-name">${totalPlants===0?'A garden in the making':current.name+' Garden'}</div><div class="garden-level-sub">${totalPlants} completed ${totalPlants===1?'task':'tasks'} · ${totalPlants} plants flourishing</div></div><div class="garden-level-count">${next?`${remaining} to level up`:'Maximum level'}</div></div><div class="garden-level-track" role="progressbar" aria-label="Garden level progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(progress)}"><span style="width:${progress}%"></span></div><div class="garden-level-foot"><span>${next?`Level ${currentIndex+1} · ${current.name}`:`Level ${flowerLevels.length} · ${current.name}`}</span><span>${next?`Next: ${next.name} at ${next.unlock} plants`:'All garden levels reached'}</span></div></div>
+ <div class="garden-level-card"><div class="garden-level-top"><div><div class="garden-level-name">${totalPlants===0?'A garden in the making':current.name+' Garden'}</div><div class="garden-level-sub">${totalPlants} plants flourishing · progress shared across all eight life spaces</div></div><div class="garden-level-count">${next?`${remaining} balanced plants to level up`:'Maximum level'}</div></div><div class="garden-level-track" role="progressbar" aria-label="Balanced garden level progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(progress)}"><span style="width:${progress}%"></span></div><div class="garden-level-foot"><span>Level ${currentIndex+1} · ${current.name}</span><span>${next?`Next: ${next.name} · 20 plants in each space`:'All garden levels reached'}</span></div></div>
  <div class="card garden-picker-card"><label class="tiny" for="gardenPicker">Choose a life space to add a task</label><select id="gardenPicker" class="field" style="margin-top:7px">${LIFE_SPACES.map(x=>`<option ${x===c?'selected':''}>${x}</option>`).join('')}</select><div class="garden-shortcuts">${LIFE_SPACES.map(x=>`<button class="garden-chip ${x===c?'selected':''}" data-garden="${esc(x)}"><span style="background:${SPACE_COLOURS[x]}"></span>${esc(x)}</button>`).join('')}</div></div>
  <section class="garden-scene shared-garden ${season()}" style="min-height:${sceneHeight}px"><div class="sky">${art('sun','art-icon small')}　${art('flower','art-icon small')}　${art('sun','art-icon small')}</div><div class="land"></div><div class="cottage level${Math.min(5,Math.max(1,currentIndex+1))}"><div class="chimney"></div><div class="roof"></div><div class="house"><div class="window one"></div><div class="window two"></div><div class="door"></div></div></div><div class="garden-ground">${displayPlants.map(x=>`<span>${botanicalArt(x)}</span>`).join('')}</div><div class="pond"></div><div class="garden-caption">${totalPlants?`${current.name} Garden · a little world grown from all your small wins`:'Your garden is ready to grow · complete a task to plant your first bloom'}</div></section>
  <div class="stats"><div class="stat"><b>${completed()}</b><span>Tasks completed</span></div><div class="stat"><b>${totalPlants}</b><span>Plants grown</span></div><div class="stat"><b>${open.length}</b><span>${esc(c)} tasks to tend</span></div></div>
