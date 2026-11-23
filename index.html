@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f4f5eb"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Bloom">
-<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%23e8eee4%22/%3E%3Cpath d=%22M50 76C18 58 30 27 50 43 70 27 82 58 50 76Z%22 fill=%22%23718d73%22/%3E%3C/svg%3E"><link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%23e8eee4%22/%3E%3Cpath d=%22M50 76C18 58 30 27 50 43 70 27 82 58 50 76Z%22 fill=%22%23718d73%22/%3E%3C/svg%3E">
 <meta name="description" content="A calm, modern space to organise your life and grow a garden of little wins."><title>Bloom — your little life garden</title>
 <style>
 :root{--bg:#f5f6f1;--paper:#fff;--ink:#293d32;--leaf:#718d73;--muted:#849087;--line:#e5e9e2;--sage:#e9eee7;--shadow:0 8px 28px #243b2b0a}
@@ -14,20 +14,71 @@ main{padding-top:17px}.welcome{background:linear-gradient(125deg,#eaf0e8,#f4f5ef
 .garden-scene{position:relative;overflow:hidden;border-radius:25px;min-height:330px;padding:18px 16px 14px;background:linear-gradient(180deg,#e7efeb 0%,#f1f2e8 57%,#dce8d6 100%);border:1px solid #dfe8df;isolation:isolate}.garden-scene:before{content:"";position:absolute;inset:0 0 34%;background:radial-gradient(ellipse at 18% 18%,#fff9 0 8%,transparent 30%),linear-gradient(180deg,#edf3efaa,transparent);z-index:-1}.garden-scene.spring{background:linear-gradient(180deg,#e9f0eb,#f3f1e9 57%,#dce9d5)}.garden-scene.summer{background:linear-gradient(180deg,#e4efed,#f4f0df 57%,#d5e4ce)}.garden-scene.autumn{background:linear-gradient(180deg,#eee9e1,#f3eee5 57%,#e2d9c7)}.garden-scene.winter{background:linear-gradient(180deg,#e8eef0,#f1f2ee 57%,#dce5e1)}.sky{height:40px;text-align:center;font-size:17px;letter-spacing:12px;position:relative;z-index:1;opacity:.65}.butterfly,.sun{display:none}.land{position:absolute;left:-8%;right:-8%;bottom:0;height:132px;background:linear-gradient(180deg,#b9d0b1,#9fbd99);border-radius:50% 50% 0 0/22% 22% 0 0;z-index:0}.cottage{position:relative;z-index:2;margin:7px auto 0;width:112px;height:96px}.roof{position:absolute;left:7px;top:0;width:98px;height:47px;background:#8e7765;clip-path:polygon(50% 0,100% 100%,0 100%)}.house{position:absolute;left:20px;top:35px;width:72px;height:58px;background:#f8f3e8;border:1px solid #d7cdbb;border-radius:4px}.door{position:absolute;bottom:0;left:28px;width:16px;height:31px;background:#8c7762;border-radius:8px 8px 0 0}.window{position:absolute;top:11px;width:15px;height:15px;background:#c5dcd8;border:2px solid #fff;border-radius:50%}.window.one{left:7px}.window.two{right:7px}.chimney{position:absolute;z-index:-1;right:20px;top:2px;width:11px;height:25px;background:#8e7765}.garden-ground{position:relative;z-index:2;display:flex;justify-content:center;align-items:end;gap:5px;min-height:72px;margin-top:0;padding-bottom:8px}.garden-ground span{font-size:27px;line-height:1;transform:none;animation:none!important;filter:drop-shadow(0 2px 1px #49694a20)}.pond{position:absolute;z-index:2;bottom:13px;right:7%;width:92px;height:29px;border-radius:50%;background:linear-gradient(145deg,#c5dfdc,#83b8b3);border:3px solid #a7c59f;box-shadow:inset 0 2px 5px #fff8}.pond:after{content:"";position:absolute;left:35%;top:7px;width:22px;height:4px;border-top:2px solid #f7ffff;border-radius:50%}.garden-caption{position:relative;z-index:3;text-align:center;padding:7px 0 9px;color:#405e47;font:italic 13px Georgia,serif}.flower-note{font-size:12px;color:#5e7662;text-align:center;margin:5px 0 0}.flower-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}.flower-tile{background:#fff;border:1px solid #edf0e9;border-radius:14px;padding:10px 5px;text-align:center;min-width:0}.flower-tile .flower-icon{font-size:25px;line-height:1.3}.flower-tile small{display:block;color:#819083;font-size:9px;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.section-note{font-size:12px;color:var(--muted);line-height:1.5}.calendar-card{padding:14px}.calendar-month{font:500 17px Georgia,serif;margin:2px 0 12px}.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}.calendar-label{font-size:10px;color:#89958b;padding:4px}.calendar-day{position:relative;min-height:34px;display:grid;place-items:center;border-radius:10px;background:#f6f7f3;color:#435748;font-size:12px}.calendar-day.blank{background:transparent}.calendar-day.today{background:#e5eee4;font-weight:800;outline:1px solid #9eb59e}.calendar-day.has-plan:after{content:"";position:absolute;bottom:4px;width:4px;height:4px;border-radius:50%;background:#78966e}.calendar-day i{display:none}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.stat{background:#fffefa;border-radius:14px;padding:12px 5px;text-align:center}.stat b{display:block;font:500 23px Georgia,serif}.stat span{font-size:10px;color:#71856b}.beds{display:grid;grid-template-columns:1fr 1fr;gap:9px}.bed{background:#fffefa;border:1px solid #edf0e8;border-radius:16px;padding:12px}.bedtop{display:flex;justify-content:space-between;align-items:center}.bedemoji{font-size:20px}.bedname{font-size:12px;font-weight:750}.bedplants{font-size:22px;letter-spacing:2px;margin:8px 0 3px;min-height:27px}.timeline{border-left:2px solid #d7e3cf;margin:4px 0 0 9px;padding-left:17px}.event{position:relative;padding:0 0 15px}.event:before{content:"";position:absolute;left:-23px;top:4px;width:10px;height:10px;border-radius:50%;background:#85a27b;border:2px solid var(--bg)}.event b{font-size:12px}.event p{font-size:12px;color:#71806d;margin:4px 0 0;line-height:1.45}.quote{font:italic 20px Georgia,serif;color:#64805c}.bottom{position:fixed;bottom:0;left:0;right:0;background:#f4f5ebed;backdrop-filter:blur(12px);padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:6}.bottominner{max-width:788px;margin:auto}.bottom button{width:100%;border:0;border-radius:15px;background:#66865f;color:white;padding:14px;font-weight:750}.modalback{position:fixed;inset:0;background:#25352266;z-index:10;display:none;align-items:end;justify-content:center;padding:12px}.modalback.show{display:flex}.modal{width:min(100%,560px);background:var(--bg);border-radius:23px;padding:20px;max-height:85vh;overflow:auto}.modal h2{font:500 23px Georgia,serif;margin:0 0 14px}.close{float:right;border:0;background:#e7eddf;border-radius:50%;width:34px;height:34px;color:#536c4e}
 @media(min-width:620px){.app{padding-top:24px}.bottom{position:static;background:none;padding:15px 0 0}.app{padding-bottom:25px}}
+
+/* Bloom Studio polish: refined, app-like interface */
+:root{--bg:#f6f7f3;--paper:#fff;--ink:#26382f;--leaf:#66856b;--muted:#7d8980;--line:#e7ebe5;--sage:#edf2eb;--shadow:0 5px 22px rgba(34,55,40,.055)}
+body{background:radial-gradient(ellipse at 50% -12%,#e8eee5 0,transparent 42%),var(--bg);letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+.app{max-width:760px;padding-left:20px;padding-right:20px;padding-bottom:112px}
+header{padding:25px 3px 20px;align-items:center}
+.eyebrow{font-size:9px;letter-spacing:1.65px;color:#829084}
+.brand{font-size:38px;letter-spacing:-1.5px;color:#2e4035}
+.brand span{color:#789477}
+.sunmark{width:48px;height:48px;background:#e9efe7;color:#638068;border:1px solid #dfe8de;font-size:21px;box-shadow:inset 0 1px #fff}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:#edf0ea;border:1px solid #e5eae3;padding:5px;border-radius:17px;box-shadow:0 2px 8px #293b2c08}
+.tab{padding:11px 5px;color:#7b887e;font-size:12px;font-weight:650;transition:background .18s,color .18s,box-shadow .18s}
+.tab.active{background:#fff;color:#304638;box-shadow:0 2px 8px #293b2c0d}
+main{padding-top:22px}
+.welcome{background:linear-gradient(120deg,#eaf0e8 0%,#f4f6f0 100%);border:1px solid #e2e9df;border-radius:23px;padding:23px;box-shadow:0 6px 20px #334b3407}
+.welcome h2,.head h2,.modal h2{color:#2f4436}
+.card,.task,.bed,.flower-tile{border-color:#e9eee8;box-shadow:0 4px 18px rgba(39,59,42,.045)}
+.card{border-radius:19px;padding:17px}
+.field,textarea,select{border-color:#e4eae2;background:#fcfdfb;color:#354b3c;border-radius:13px;padding:13px}
+.field:focus,textarea:focus,select:focus{border-color:#9aaf99;box-shadow:0 0 0 3px #e8efe7}
+.btn{background:#66856b;border-radius:13px;box-shadow:0 2px 5px #405b3510;transition:transform .15s,background .15s}
+.btn:active,.bottom button:active{transform:scale(.98)}
+.btn.soft{background:#edf3eb;color:#4d6c53;box-shadow:none}
+.task{border-radius:15px;padding:13px 14px;gap:12px}
+.task input{accent-color:#6e8b70}
+.pill{background:#eef3ec;color:#657f68;font-weight:650}
+.head{margin-top:25px;margin-bottom:13px}
+.head h2{font-size:24px;letter-spacing:-.55px}
+.garden-scene{border-radius:25px;box-shadow:0 8px 25px #344b350b}
+.stats{gap:9px}.stat{border:1px solid #edf0e9;border-radius:16px;padding:14px 7px}.stat b{color:#344b3a}.stat span{letter-spacing:.01em}
+.bottom{left:50%;transform:translateX(-50%);width:min(100%,760px);padding:0 20px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,#f6f7f3 22%);backdrop-filter:none;pointer-events:none}
+.bottominner{display:flex;justify-content:flex-end;pointer-events:none}
+.bottom button{pointer-events:auto;width:auto;min-width:190px;border-radius:999px;padding:14px 21px;background:#55775d;box-shadow:0 8px 22px #35583b2b;font-size:13px}
+.modalback{backdrop-filter:blur(5px);padding:12px}.modal{border:1px solid #e5ebe2;box-shadow:0 20px 60px #1c2d2040;padding:22px}
+.empty{background:#fff;border:1px dashed #dfe8dc;border-radius:18px;margin:8px 0}
+@media(max-width:619px){
+ .app{padding:env(safe-area-inset-top) 16px calc(154px + env(safe-area-inset-bottom))}
+ header{padding:17px 2px 15px}
+ nav{position:fixed;left:12px;right:12px;top:auto;bottom:calc(10px + env(safe-area-inset-bottom));z-index:8;padding:6px;border-radius:20px;background:#ffffffed;backdrop-filter:blur(18px);box-shadow:0 8px 28px #26382f1c;border:1px solid #e7ece5}
+ .tab{padding:11px 2px;font-size:11px}
+ .bottom{bottom:calc(74px + env(safe-area-inset-bottom));padding:0 16px 8px;background:transparent}
+ .bottom button{min-width:0;padding:12px 18px;font-size:12px}
+ main{padding-top:16px}
+ .welcome{padding:20px}
+ .head h2{font-size:22px}
+}
+@media(min-width:620px){.app{padding-bottom:35px}.bottom{position:static;transform:none;width:auto;padding:16px 0 0}.bottominner{justify-content:flex-end}.bottom button{min-width:210px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style></head>
 <body><div class="app">
 <header><div><div class="eyebrow">YOUR LITTLE CORNER OF THE WORLD</div><h1 class="brand">Bloom <span>✿</span></h1></div><div class="sunmark">☀️</div></header>
-<nav><button class="tab active" data-view="today">Today</button><button class="tab" data-view="inbox">Brain dump</button><button class="tab" data-view="life">My life</button><button class="tab" data-view="garden">Garden</button></nav>
+<nav><button class="tab active" data-view="today" aria-label="Today">☀️<br>Today</button><button class="tab" data-view="inbox" aria-label="Brain dump">✎<br>Inbox</button><button class="tab" data-view="life" aria-label="My life">▦<br>My life</button><button class="tab" data-view="garden" aria-label="Garden">❀<br>Garden</button></nav>
 <main id="main"></main><div class="bottom"><div class="bottominner"><button id="quickAdd">＋ Capture a thought</button></div></div></div>
 <div class="modalback" id="modal"><div class="modal"><button class="close" id="closeModal">×</button><h2>Let it all out 🌿</h2><textarea id="quickThought" placeholder="Anything on your mind… a task, an idea, a reminder, a feeling. It all belongs here."></textarea><div class="row"><button class="btn" id="saveThought">Save to my brain dump</button></div></div></div>
 <script>
 const KEY='bloom-v2';const seed={flowers:[],habits:[],tasks:[{id:1,title:'Take a moment for yourself',category:'Wellbeing',due:'',priority:'Gentle',done:false,created:Date.now()},{id:2,title:'Write down one thing you’re looking forward to',category:'Personal',due:'',priority:'Gentle',done:false,created:Date.now()}],thoughts:[],log:[],goals:[],active:'today'};
 let s;try{s=JSON.parse(localStorage.getItem(KEY))||seed}catch(e){s=seed}
-s.flowers=s.flowers||[];s.habits=s.habits||[];s.goals=s.goals||[];s.thoughts=s.thoughts||[];s.log=s.log||[];
+s=s&&typeof s==='object'?s:{...seed};
+// Safely normalise older saved versions before the app renders.
+for(const k of ['tasks','flowers','habits','goals','thoughts','log'])if(!Array.isArray(s[k]))s[k]=Array.isArray(seed[k])?seed[k].map(x=>({...x})):[];
+if(!['today','inbox','life','garden'].includes(s.active))s.active='today';
 // Migrate earlier completed-task journal entries into permanent flower records once.
 if(!s.flowers.length&&s.log.length){s.flowers=s.log.filter(e=>e.type==='task').map((e,i)=>({id:e.id||('legacy-'+i),text:e.text||'A little win',category:e.category||'Personal',date:e.date||Date.now(),kind:['🌷','🌼','🌸','🌻','🪻','🌺'][i%6]}));}
 const $=q=>document.querySelector(q),esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function persist(){localStorage.setItem(KEY,JSON.stringify(s))}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(err){console.warn('Bloom could not save locally',err)}}
 function completed(){return s.tasks.filter(t=>t.done).length}
 function flowers(){return s.flowers.length}
 const flowerKinds=['🌷','🌼','🌸','🌻','🪻','🌺','🌹','💐'];
@@ -58,6 +109,7 @@ document.querySelectorAll('[data-habit-del]').forEach(b=>b.onclick=()=>{s.habits
 $('#saveWeekly')?.addEventListener('click',()=>{s.weeklyNote=$('#weeklyNote').value;persist();render()});
 }
 const modal=$('#modal');$('#quickAdd').onclick=()=>{modal.classList.add('show');$('#quickThought').focus()};$('#closeModal').onclick=()=>modal.classList.remove('show');modal.onclick=e=>{if(e.target===modal)modal.classList.remove('show')};$('#saveThought').onclick=()=>{let text=$('#quickThought').value.trim();if(text){s.thoughts.unshift({id:Date.now(),text});persist();$('#quickThought').value='';modal.classList.remove('show');go('inbox')}};
-if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+// Unregister an older cached app worker so the latest version can load on the next visit.
+if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister())).catch(()=>{});}
 render();
 </script></body></html>
